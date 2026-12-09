@@ -25,8 +25,8 @@ openssl req -x509 -new -nodes \
   -subj "/CN=kafka.example.com"
 
   # Create a SAN configuration file:
-  subjectAltName=DNS:kafka,DNS:kafka.example.com
-
+  echo "subjectAltName=DNS:kafka,DNS:kafka.example.com" > san.cnf //use real ip or dns
+  echo "subjectAltName=DNS:messages.peseteres.com.ar,DNS:localhost,IP:129.212.182.8" > san.cnf
   # Sign the server certificate using your CA:
   openssl x509 -req \
   -in kafka.csr \

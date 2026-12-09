@@ -12,7 +12,7 @@ services:
 
     volumes:
       - kafka_data:/var/lib/kafka/data
-      - ./config/server.properties:/etc/kafka/server.properties:ro
+      - server.properties:/etc/kafka/server.properties:ro
       - ./secrets:/etc/kafka/secrets:ro
 
     environment:
