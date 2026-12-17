@@ -12,19 +12,14 @@ services:
 
     volumes:
       - kafka_data:/var/lib/kafka/data
-      - server.properties:/etc/kafka/server.properties:ro
+      - ./config/server.properties:/etc/kafka/docker/server.properties:ro
       - ./secrets:/etc/kafka/secrets:ro
 
-    environment:
-      KAFKA_OPTS: >-
-        -Djava.security.auth.login.config=/etc/kafka/secrets/broker_jaas.conf
-
     networks:
-      - kafka_internal
+      - kafka_net
 
 volumes:
   kafka_data:
 
 networks:
-  kafka_internal:
-    internal: true
+  kafka_net:
